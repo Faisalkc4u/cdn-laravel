@@ -53,10 +53,12 @@ CDN_BASE_URL=https://cdn.faisalkc.com/storage/cdn
 `{CDN_SFTP_ROOT}/{CDN_APP_FOLDER}/...`, matching the public URL
 `{CDN_BASE_URL}/{CDN_APP_FOLDER}/...`.
 
-Uploads are written with `public` visibility, so files land at `0644` and
-any auto-created subfolders at `0755` (configurable via the `permissions`
+Uploads are written with `private` visibility, so files and any
+auto-created subfolders land at `0700` (configurable via the `permissions`
 map in `config/cdn.php`) — this is deterministic regardless of the remote
-server's umask.
+server's umask. Note: `0700` is only readable by the owning SFTP user, so
+the web server serving `CDN_BASE_URL` must run as that same user or the
+public URL will 404.
 
 3. Verify connectivity:
 

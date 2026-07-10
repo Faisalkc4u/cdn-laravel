@@ -24,12 +24,12 @@ return [
         'timeout' => (int) env('CDN_SFTP_TIMEOUT', 30),
 
         // Deterministic modes for uploaded files/dirs, instead of relying on
-        // the remote server's umask. Cdn::upload() writes with 'public'
-        // visibility, so files land at 0644 and auto-created dirs at 0755.
+        // the remote server's umask. Cdn::upload() writes with 'private'
+        // visibility, so files and auto-created dirs land at 0700.
         'permissions' => [
             'file' => [
                 'public' => 0644,
-                'private' => 0600,
+                'private' => 0700,
             ],
             'dir' => [
                 'public' => 0755,

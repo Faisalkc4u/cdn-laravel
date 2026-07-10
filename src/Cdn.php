@@ -22,7 +22,7 @@ class Cdn
             ? fopen($file->getRealPath(), 'r')
             : fopen($file, 'r');
 
-        $this->disk()->put($path, $stream, 'public');
+        $this->disk()->put($path, $stream, 'private');
 
         if (is_resource($stream)) {
             fclose($stream);
