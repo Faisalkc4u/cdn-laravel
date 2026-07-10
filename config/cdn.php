@@ -22,6 +22,20 @@ return [
         'passphrase' => env('CDN_SFTP_PASSPHRASE'),
         'root' => env('CDN_SFTP_ROOT', '/'),
         'timeout' => (int) env('CDN_SFTP_TIMEOUT', 30),
+
+        // Deterministic modes for uploaded files/dirs, instead of relying on
+        // the remote server's umask. Cdn::upload() writes with 'public'
+        // visibility, so files land at 0644 and auto-created dirs at 0755.
+        'permissions' => [
+            'file' => [
+                'public' => 0644,
+                'private' => 0600,
+            ],
+            'dir' => [
+                'public' => 0755,
+                'private' => 0700,
+            ],
+        ],
     ],
 
     /*
