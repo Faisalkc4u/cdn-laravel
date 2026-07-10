@@ -20,7 +20,7 @@ this repo via a VCS or path repository:
 ```jsonc
 // composer.json of the consuming app
 "repositories": [
-    { "type": "vcs", "url": "git@github.com:your-org/cdn-laravel.git" }
+    { "type": "vcs", "url": "https://github.com/Faisalkc4u/cdn-laravel.git" }
 ]
 ```
 
