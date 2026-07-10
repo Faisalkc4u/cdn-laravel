@@ -15,19 +15,22 @@ returned from `upload()`.
 ## Install (in a consuming app)
 
 This is an internal package, not published to Packagist. Point Composer at
-this repo via a VCS or path repository:
+this repo via a VCS repository, then require it — verified end-to-end
+against this exact snippet:
 
 ```jsonc
 // composer.json of the consuming app
 "repositories": [
-    { "type": "vcs", "url": "https://github.com/Faisalkc4u/cdn-laravel.git" }
+    { "type": "vcs", "url": "https://github.com/Faisalkc4u/cdn-laravel" }
 ]
 ```
 
 ```bash
-composer require faisalkc/laravel-cdn
+composer require faisalkc/laravel-cdn:^1.0
 php artisan vendor:publish --tag=cdn-config
 ```
+
+(The `.git` suffix on the repo URL is optional — either form works.)
 
 ## Configure
 
